@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and fill in.
+
+# Copy these two from the 01-cluster outputs (run `terraform output` in 01-cluster).
+resource_group_name = "rg-vllm-poc-uksouth"
+cluster_name        = "aks-vllm-poc"
+
+# Bearer token clients must send as `Authorization: Bearer <this>`.
+# Generate a strong one with:  openssl rand -hex 32
+vllm_api_key = "replace-with-a-generated-token"

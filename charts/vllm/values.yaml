@@ -1,0 +1,44 @@
+image: vllm/vllm-openai:latest
+imagePullPolicy: IfNotPresent
+
+model: Qwen/Qwen2.5-7B-Instruct-AWQ
+quantization: awq # T4 is Turing (sm_75): plain AWQ, not awq_marlin
+dtype: half       # T4 has no bf16
+maxModelLen: 8192
+gpuMemoryUtilization: "0.90"
+
+attentionBackend: TRITON_ATTN
+
+apiKey: ""
+
+# Pod placement — matches the GPU node pool label + taint from 01-cluster.
+nodeSelector:
+  workload: gpu
+tolerations:
+  - key: nvidia.com/gpu
+    operator: Equal
+    value: "true"
+    effect: NoSchedule
+
+resources:
+  limits:
+    nvidia.com/gpu: "1"
+  requests:
+    cpu: "2"
+    memory: 8Gi
+
+# Image pull + model load is multi-minute on a cold node — be patient.
+startupProbe:
+  periodSeconds: 10
+  failureThreshold: 60 # ~10 min budget
+readinessProbe:
+  periodSeconds: 10
+
+service:
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: true
+  className: nginx
+  path: /

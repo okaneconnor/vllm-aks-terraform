@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and adjust. Everything here has a sensible default
+# in variables.tf — you only need to override what you care about.
+
+# Azure region. Your T4 (NCASv3_T4) GPU quota + capacity must exist here.
+location = "uksouth"
+
+# GPU node pool size.
+#   Phase 1 (bring-up): gpu_min_count = 1 so a GPU node is ready immediately.
+#   Phase 2 (scale-to-zero): set gpu_min_count = 0.
+gpu_min_count = 1
+gpu_max_count = 1
+
+# Optional. Always-on system pool (ingress + KEDA). Defaults to Standard_D2s_v5.
+# Standard_B2s is cheaper but gets tight once ingress + KEDA are scheduled.
+# system_node_vm_size = "Standard_D2s_v5"

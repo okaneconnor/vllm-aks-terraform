@@ -1,0 +1,14 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local variable files — may contain secrets (the vLLM API key).
+# Commit terraform.tfvars.example instead.
+terraform.tfvars
+
+# OS
+.DS_Store

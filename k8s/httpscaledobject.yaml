@@ -1,0 +1,18 @@
+apiVersion: http.keda.sh/v1alpha1
+kind: HTTPScaledObject
+metadata:
+  name: vllm
+  namespace: vllm
+spec:
+  hosts:
+    - vllm.local
+  scaleTargetRef:
+    name: vllm
+    kind: Deployment
+    apiVersion: apps/v1
+    service: vllm
+    port: 80
+  replicas:
+    min: 0
+    max: 1
+  scaledownPeriod: 300
